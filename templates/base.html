@@ -6,7 +6,7 @@
 <title>{% block title %}tienda el "rinconcito"{% endblock %}</title> 
 <style> 
 * { margin: 0; padding: 0; box-sizing: border-box; } 
-body { font-family: Arial, sans-serif; background: #000000; color: #ff61f7; } 
+body { font-family: Arial, sans-serif; background: #f7dcfd; color: #ff61f7; } 
 header { 
 background: #1e293b; color: #fcabe7; padding: 15px 30px; 
 display: flex; justify-content: space-between; align-items: center; 
@@ -67,7 +67,23 @@ cursor: pointer; font-size: 14px; margin: 2px;
             </ul> 
 {% endif %} 
 {% block content %}{% endblock %} 
-</div> 
+<div class="page-header">
+<h1>Productos</h1>
+<div class="actions no-print">
+<a href="{% url 'producto_create' %}" class="btn btn-primary">+ Nuevo</a>
+<button type="button" class="btn btn-secondary" onclick="window.print()">
+🖨 Imprimir
+</button>
+</div>
+</div>
+<!-- Encabezado solo visible al imprimir -->
+<div class="print-only">
+<h2>Catálogo de Productos</h2>
+<p>Generado el {% now "d/m/Y H:i" %} — Proyecto PEC</p>
+</div>
+<table class="tabla-imprimible">
+<!-- ... tu tabla ... -->
+</table>
 <footer> 
 Proyecto Integrador - Software que Crece con tu Negocio &copy; {% now "Y" %} 
 </footer> 
